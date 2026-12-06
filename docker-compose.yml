@@ -1,0 +1,43 @@
+services:
+  visuforge:
+    build: .
+    ports:
+      - "8501:8501"
+      - "8000:8000"
+    volumes:
+      - visuforge_data:/app/data
+      - visuforge_database:/app/database
+      - visuforge_reports:/app/reports
+    environment:
+      - VISUFORGE_API_KEY=${VISUFORGE_API_KEY:-}
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: celery -A backend.services.task_worker.celery_app worker --loglevel=info
+    volumes:
+      - visuforge_data:/app/data
+      - visuforge_database:/app/database
+      - visuforge_reports:/app/reports
+    depends_on:
+      - redis
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - visuforge
+    restart: unless-stopped
+
+volumes:
+  visuforge_data:
+  visuforge_database:
+  visuforge_reports:

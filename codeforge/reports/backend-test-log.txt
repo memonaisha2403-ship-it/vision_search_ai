@@ -1,0 +1,72 @@
+..................................................................       [100%]
+==================================== PASSES ====================================
+________ test_malformed_manifest_is_reported_without_aborting_analysis _________
+------------------------------ Captured log call -------------------------------
+WARNING  backend.app.repository.dependencies:dependencies.py:94 Unable to read repository manifest package.json: Manifest root must be an object.
+=========================== short test summary info ============================
+PASSED tests/test_ai_artifacts.py::test_solution_generation_builds_diff_without_modifying_repository
+PASSED tests/test_ai_artifacts.py::test_notebook_solution_edits_code_cell_and_preserves_original_repository
+PASSED tests/test_ai_artifacts.py::test_solution_generation_rejects_paths_outside_task_scope
+PASSED tests/test_ai_artifacts.py::test_test_generation_validates_scenarios_and_python_syntax
+PASSED tests/test_ai_artifacts.py::test_notebook_test_generation_excludes_notebook_outputs_from_model_context
+PASSED tests/test_ai_artifacts.py::test_notebook_test_generation_rejects_unsafe_or_unresolved_code[import pandas as pd\ndef test_notebook():\n    assert True\n]
+PASSED tests/test_ai_artifacts.py::test_notebook_test_generation_rejects_unsafe_or_unresolved_code[def test_notebook():\n    assert plt is not None\n]
+PASSED tests/test_ai_artifacts.py::test_notebook_test_generation_rejects_unsafe_or_unresolved_code[from pathlib import Path\ndef test_notebook():\n    assert Path('/content/data.csv').exists()\n]
+PASSED tests/test_assistant.py::test_chat_uses_selected_repository_context_and_conversation
+PASSED tests/test_assistant.py::test_chat_reports_missing_model_configuration
+PASSED tests/test_auth.py::test_api_key_is_optional_in_local_development
+PASSED tests/test_auth.py::test_api_key_protects_api_routes_but_not_health
+PASSED tests/test_feature_opportunities.py::test_opportunity_generation_scores_and_checks_repository_evidence
+PASSED tests/test_feature_opportunities.py::test_opportunity_generation_rejects_files_outside_analysis
+PASSED tests/test_feature_opportunities.py::test_opportunity_generation_discards_unverified_symbol_citations
+PASSED tests/test_feature_opportunities.py::test_opportunity_generation_marks_undeclared_dependencies_for_review
+PASSED tests/test_feature_opportunities.py::test_opportunity_evidence_uses_redacted_source_context_and_deduplicates_files
+PASSED tests/test_feature_opportunities.py::test_opportunity_api_persists_report_for_pinned_repository
+PASSED tests/test_foundation.py::test_health_endpoint_reports_service
+PASSED tests/test_foundation.py::test_system_config_does_not_expose_provider_secret
+PASSED tests/test_foundation.py::test_database_schema_creates_core_records
+PASSED tests/test_model_provider.py::test_ollama_provider_sends_chat_and_structured_requests
+PASSED tests/test_model_provider.py::test_ollama_configuration_requires_the_selected_model
+PASSED tests/test_repository_analysis.py::test_github_url_is_normalized[https://github.com/example/project-expected0]
+PASSED tests/test_repository_analysis.py::test_github_url_is_normalized[https://github.com/example/project.git-expected1]
+PASSED tests/test_repository_analysis.py::test_github_url_rejects_non_repository_locations[http://github.com/example/project]
+PASSED tests/test_repository_analysis.py::test_github_url_rejects_non_repository_locations[https://github.com.evil.test/example/project]
+PASSED tests/test_repository_analysis.py::test_github_url_rejects_non_repository_locations[https://user@github.com/example/project]
+PASSED tests/test_repository_analysis.py::test_github_url_rejects_non_repository_locations[https://github.com/example/project/tree/main]
+PASSED tests/test_repository_analysis.py::test_github_url_rejects_non_repository_locations[file:///tmp/project]
+PASSED tests/test_repository_analysis.py::test_analysis_reports_symbols_frameworks_and_skips_symlinks
+PASSED tests/test_repository_analysis_complexity.py::test_complexity_estimate_does_not_count_nested_function_decisions
+PASSED tests/test_repository_intelligence.py::test_python_intelligence_report_contains_phase_three_evidence
+PASSED tests/test_repository_intelligence.py::test_python_notebook_cells_are_analyzed_without_running_them
+PASSED tests/test_repository_intelligence.py::test_notebook_larger_than_source_limit_stays_bounded_and_is_analyzed
+PASSED tests/test_repository_intelligence.py::test_tree_sitter_finds_typescript_symbols_routes_tests_and_edges
+PASSED tests/test_repository_intelligence.py::test_dependency_free_sample_produces_a_static_task_candidate
+PASSED tests/test_repository_intelligence.py::test_gitpython_records_commit_and_branch_without_executing_repository_code
+PASSED tests/test_repository_intelligence.py::test_code_context_redacts_secret_assignments
+PASSED tests/test_repository_intelligence.py::test_context_line_range_survives_multiline_secret_redaction
+PASSED tests/test_repository_intelligence.py::test_test_inventory_ignores_non_source_files
+PASSED tests/test_repository_intelligence.py::test_tree_sitter_uses_csharp_grammar_for_class_discovery
+PASSED tests/test_repository_intelligence.py::test_malformed_manifest_is_reported_without_aborting_analysis
+PASSED tests/test_repository_upload.py::test_local_archive_import_extracts_regular_files_and_fingerprints_tree
+PASSED tests/test_repository_upload.py::test_local_archive_import_rejects_traversal[../outside.py]
+PASSED tests/test_repository_upload.py::test_local_archive_import_rejects_traversal[/absolute.py]
+PASSED tests/test_repository_upload.py::test_local_archive_import_rejects_traversal[project\\outside.py]
+PASSED tests/test_repository_upload.py::test_local_archive_import_rejects_traversal[.]
+PASSED tests/test_repository_upload.py::test_local_archive_import_rejects_traversal[C:/outside.py]
+PASSED tests/test_repository_upload.py::test_local_archive_import_rejects_symlink_entries
+PASSED tests/test_repository_upload_api.py::test_upload_endpoint_persists_analyzed_repository_and_rejects_duplicate
+PASSED tests/test_repository_workflow.py::test_import_analyze_generate_and_deduplicate_tasks
+PASSED tests/test_sandbox.py::test_sandbox_fails_closed_when_disabled
+PASSED tests/test_sandbox.py::test_sandbox_rejects_unbounded_container_configuration
+PASSED tests/test_sandbox.py::test_execution_copy_preserves_repository_and_excludes_symlinks
+PASSED tests/test_sandbox.py::test_execution_target_rejects_unsafe_paths[../outside.py]
+PASSED tests/test_sandbox.py::test_execution_target_rejects_unsafe_paths[/etc/passwd]
+PASSED tests/test_sandbox.py::test_execution_target_rejects_unsafe_paths[tests\\bad.py]
+PASSED tests/test_sandbox.py::test_execution_solution_must_modify_existing_file
+PASSED tests/test_sandbox.py::test_sandbox_timeout_terminates_container_and_bounds_captured_output
+PASSED tests/test_task_generation.py::test_finding_discovery_is_evidence_backed_and_bounded
+PASSED tests/test_task_generation.py::test_static_task_records_provenance_without_claiming_execution
+PASSED tests/test_task_generation.py::test_claude_mode_requires_explicit_provider_configuration
+PASSED tests/test_task_generation.py::test_claude_task_cannot_expand_files_beyond_analyzed_evidence
+PASSED tests/test_validation.py::test_validation_never_passes_without_real_execution_evidence
+PASSED tests/test_validation.py::test_full_score_requires_coverage_and_reproducible_successful_runs
